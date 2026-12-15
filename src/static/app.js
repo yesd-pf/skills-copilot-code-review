@@ -1,5 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   // DOM elements
+  const registrationAnnouncement = document.getElementById(
+    "registration-announcement",
+  );
   const activitiesList = document.getElementById("activities-list");
   const messageDiv = document.getElementById("message");
   const registrationModal = document.getElementById("registration-modal");
@@ -24,6 +27,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("login-form");
   const closeLoginModal = document.querySelector(".close-login-modal");
   const loginMessage = document.getElementById("login-message");
+
+  if (registrationAnnouncement) {
+    const today = new Date();
+    const deadline = new Date(
+      today.getFullYear(),
+      today.getMonth() + 1,
+      0,
+    );
+    const deadlineText = new Intl.DateTimeFormat("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    }).format(deadline);
+
+    registrationAnnouncement.textContent =
+      `Activity registration is open through ${deadlineText}. Don't lose your spot!`;
+  }
 
   // Activity categories with corresponding colors
   const activityTypes = {
